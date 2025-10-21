@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My GitHub Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f0f0f0;
+      margin-top: 100px;
+    }
+    button {
+      background-color: #007bff;
+      border: none;
+      color: white;
+      padding: 15px 32px;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #secretOutput {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #333;
+      white-space: pre-wrap; /* preserves newlines */
+    }
+  </style>
+</head>
+<body>
+  <h1>Hello from my GitHub Page!</h1>
+  <p>Click the button below to see the secret message :3</p>
+  
+  <button id="secretBtn">Reveal Secret Message</button>
+  <p id="secretOutput"></p>
+
+  <script>
+    document.getElementById("secretBtn").onclick = async () => {
+      const output = document.getElementById("secretOutput");
+      output.textContent = "Fetching secret message... 🕵️‍♂️";
+
+      try {
+        const response = await fetch("https://raw.githubusercontent.com/Atos-Gamer/atos_extras/main/secret_message.txt?cachebust=" + Date.now());
+        if (!response.ok) throw new Error("Failed to fetch message");
+        const text = await response.text();
+        output.textContent = text.trim() || "(No secret message found!)";
+      } catch (err) {
+        output.textContent = "⚠️ Error fetching message: " + err.message;
+      }
+    };
+  </script>
+</body>
+</html>
